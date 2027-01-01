@@ -116,7 +116,8 @@ no task id; check `get_usage` to see whether one completed.
 |---|---|---|
 | `SONILO_API_KEY not set and no stored credential found` | No key, no sign-in | `sonilo login`, or set `SONILO_API_KEY` |
 | `Invalid SONILO_API_KEY` (401) | Wrong, revoked or expired key | New key, or `sonilo login` again |
-| 402 with `trial_exhausted` | Free runs for that service are used up | Add a payment method at https://platform.sonilo.com/dashboard/billing |
+| 402 with `free_credit_model` | The $1 for new accounts does not cover this tool (dubbing, proofread, video analysis) | Add money at https://platform.sonilo.com/dashboard/billing |
+| 402 with `trial_exhausted` | Free calls for that service are used up; not returned while free calls are off | Add a payment method at https://platform.sonilo.com/dashboard/billing |
 | 402 `Insufficient balance ... Top up at ...` | Balance ran out | Top up at the billing page |
 | `File too large` (413) | Over `max_upload_size_mb` from `get_account_services` | Compress or trim |
 | 422 over a cap | Video longer than the table above | Trim; nothing was charged |

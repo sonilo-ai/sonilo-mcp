@@ -5757,14 +5757,13 @@ async def test_save_dubbing_artifacts_reports_the_free_preview(tmp_path):
     assert "billed" in result[-1].text
 
 
-async def test_dubbing_description_explains_the_free_preview():
+async def test_dubbing_description_promises_no_free_preview():
     from sonilo_mcp import api
     desc = {
         t.name: (t.description or "") for t in await api.mcp.list_tools()
     }["dubbing"]
-    assert "ZERO" not in desc
-    assert "first 15 seconds" in desc
-    assert "trial_preview" in desc
+    assert "Free preview" not in desc
+    assert "free_credit_model" in desc
     assert "PER LANGUAGE" in desc
 
 
@@ -7950,10 +7949,11 @@ async def test_proofread_description_documents_the_parameters():
     assert "source_language (str, optional)" in desc
     assert "output_directory (str, optional)" in desc
     # The three things an agent would otherwise get wrong: it bills per
-    # language, it has exactly 2 free runs, and the files are meant to go
+    # language, the sign-up credit does not cover it, and the files are meant to go
     # back into dubbing.
     assert "PER LANGUAGE" in desc
-    assert "2 free-trial runs" in desc
+    assert "free-trial" not in desc
+    assert "free_credit_model" in desc
     assert "`subtitles` on the dubbing tool" in desc
 
 

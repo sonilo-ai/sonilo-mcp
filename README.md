@@ -2,7 +2,24 @@
 
 <!-- mcp-name: io.github.sonilo-ai/sonilo-mcp -->
 
-An MCP (Model Context Protocol) server that exposes [Sonilo](https://sonilo.com)'s licensed music and sound-effects API to MCP-compatible clients (Claude Code, Claude Desktop, Codex).
+Connect your AI agent to [Sonilo](https://sonilo.com). There are two servers:
+
+**Hosted server:** `https://api.sonilo.com/mcp`
+
+Language, video, image, music, sound effects and video translation. Sign in with your Sonilo account; there is no API key to create.
+
+```bash
+claude mcp add --transport http sonilo https://api.sonilo.com/mcp   # Claude Code
+codex mcp add sonilo --url https://api.sonilo.com/mcp               # Codex
+```
+
+Setup for other apps: [platform.sonilo.com/mcp](https://platform.sonilo.com/mcp).
+
+**Local server:** this repository
+
+Music, sound effects and video translation only. It takes files straight from your computer.
+
+The rest of this page is about the local server.
 
 The flagship tool is **`video_to_music`**: hand it your finished video and it composes an original soundtrack matched to the cut — the music follows the pacing, emotion, and edits because the model saw them. Length matches the video automatically. Every track is licensed and safe for commercial use (terms apply). `text_to_music` is also available for fixed-length tracks with no video to match.
 

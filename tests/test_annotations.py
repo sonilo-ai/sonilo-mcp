@@ -47,3 +47,13 @@ def test_registry_entry_lists_the_hosted_server_and_the_package():
     server = json.loads((Path(__file__).parent.parent / "server.json").read_text())
     assert server["remotes"] == [{"type": "streamable-http", "url": "https://api.sonilo.com/mcp"}]
     assert server["packages"][0]["identifier"] == "sonilo-mcp"
+
+
+def test_registry_text_covers_both_servers_within_the_registry_limits():
+    """One entry lists two servers, so its text must not promise the hosted
+    models to someone who installs the audio-only package."""
+    server = json.loads((Path(__file__).parent.parent / "server.json").read_text())
+    assert len(server["title"]) <= 100
+    assert len(server["description"]) <= 100
+    assert "hosted" in server["description"]
+    assert "Local package: audio only" in server["description"]

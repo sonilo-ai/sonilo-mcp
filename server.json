@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sonilo-ai/sonilo-mcp",
-  "title": "Sonilo Music & Sound Effects",
-  "description": "Licensed soundtracks and sound effects matched to your video. Commercial use OK.",
+  "title": "Sonilo: Language, Video, Image & Audio Models",
+  "description": "Language, video, image, music and sound models on our hosted server. Local package: audio only.",
   "repository": {
     "url": "https://github.com/sonilo-ai/sonilo-mcp",
     "source": "github"
